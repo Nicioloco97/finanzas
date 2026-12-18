@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Control básico de finanzas personales: registra tus gastos y controla tu presupuesto mensual.">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Mis Finanzas · Control de gastos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Ctext x='50' y='72' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E%24%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===================== Encabezado ===================== -->
+    <header class="encabezado">
+      <div class="encabezado__marca">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            <path d="M21 12a2 2 0 0 0-2-2h-4a2 2 0 0 0 0 4h4a2 2 0 0 0 2-2Z"/>
+          </svg>
+        </span>
+        <div>
+          <h1>Mis Finanzas</h1>
+          <p>Controla tus gastos y tu presupuesto mensual</p>
+        </div>
+      </div>
+
+      <div class="selector-mes" role="group" aria-label="Seleccionar mes">
+        <button type="button" class="btn-icono" id="mes-anterior" aria-label="Mes anterior" title="Mes anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <input type="month" id="selector-mes" aria-label="Mes a consultar">
+        <button type="button" class="btn-icono" id="mes-siguiente" aria-label="Mes siguiente" title="Mes siguiente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ===================== Resumen ===================== -->
+      <section class="resumen" aria-label="Resumen del mes">
+
+        <article class="card stat stat--presupuesto">
+          <div class="stat__cabecera">
+            <span class="stat__etiqueta">Presupuesto</span>
+            <span class="stat__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                <path d="M21 12a2 2 0 0 0-2-2h-4a2 2 0 0 0 0 4h4a2 2 0 0 0 2-2Z"/>
+              </svg>
+            </span>
+          </div>
+          <p class="stat__valor" id="resumen-presupuesto">Sin definir</p>
+          <p class="stat__pista" id="resumen-presupuesto-pista">Define tu presupuesto mensual</p>
+        </article>
+
+        <article class="card stat stat--gastado">
+          <div class="stat__cabecera">
+            <span class="stat__etiqueta">Gastado</span>
+            <span class="stat__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 17 13.5 8.5 8.5 13.5 2 7"/>
+                <path d="M16 17h6v-6"/>
+              </svg>
+            </span>
+          </div>
+          <p class="stat__valor" id="resumen-gastado">$ 0</p>
+          <p class="stat__pista" id="resumen-gastado-pista">Aún no registras gastos</p>
+        </article>
+
+        <article class="card stat stat--disponible" id="card-disponible">
+          <div class="stat__cabecera">
+            <span class="stat__etiqueta">Disponible</span>
+            <span class="stat__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+          </div>
+          <p class="stat__valor" id="resumen-disponible">—</p>
+          <p class="stat__pista" id="resumen-disponible-pista">Sin presupuesto definido</p>
+        </article>
+
+        <article class="card progreso" aria-label="Uso del presupuesto">
+          <div class="progreso__cabecera">
+            <span class="progreso__titulo">Uso del presupuesto</span>
+            <span class="progreso__porcentaje" id="progreso-porcentaje">—</span>
+          </div>
+          <div class="barra" id="barra-progreso" role="progressbar" aria-label="Porcentaje del presupuesto usado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="barra__relleno" id="barra-relleno"></div>
+          </div>
+          <p class="progreso__mensaje" id="progreso-mensaje">Define tu presupuesto mensual para ver qué porcentaje llevas gastado.</p>
+        </article>
+      </section>
+
+      <!-- ===================== Contenido principal ===================== -->
+      <div class="columnas">
+
+        <!-- Columna izquierda: formularios -->
+        <div class="columna-formularios">
+
+          <!-- Registrar gasto -->
+          <section class="card" aria-labelledby="titulo-gasto">
+            <div class="card__cabecera">
+              <h2 id="titulo-gasto">Registrar gasto</h2>
+              <p>Completa los datos y agrégalo a tu lista.</p>
+            </div>
+
+            <form id="form-gasto" novalidate>
+              <div class="campo">
+                <label for="gasto-nombre">Nombre del gasto</label>
+                <input type="text" id="gasto-nombre" name="nombre" placeholder="Ej: Mercado, arriendo, bus…" maxlength="60" autocomplete="off" required>
+              </div>
+
+              <div class="campo">
+                <label for="gasto-valor">Valor</label>
+                <div class="input-dinero">
+                  <span aria-hidden="true">$</span>
+                  <input type="text" id="gasto-valor" name="valor" placeholder="Ej: 25.000" inputmode="decimal" maxlength="18" autocomplete="off" required>
+                </div>
+              </div>
+
+              <div class="campo-fila">
+                <div class="campo">
+                  <label for="gasto-categoria">Categoría</label>
+                  <select id="gasto-categoria" name="categoria"></select>
+                </div>
+                <div class="campo">
+                  <label for="gasto-fecha">Fecha</label>
+                  <input type="date" id="gasto-fecha" name="fecha" required>
+                </div>
+              </div>
+
+              <p class="error" id="error-gasto" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn--primario">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Agregar gasto
+              </button>
+            </form>
+          </section>
+
+          <!-- Presupuesto mensual -->
+          <section class="card" aria-labelledby="titulo-presupuesto">
+            <div class="card__cabecera">
+              <h2 id="titulo-presupuesto">Presupuesto mensual</h2>
+              <p id="presupuesto-descripcion">Define cuánto quieres gastar este mes.</p>
+            </div>
+
+            <form id="form-presupuesto" novalidate>
+              <div class="campo">
+                <label for="presupuesto-valor">Presupuesto del mes</label>
+                <div class="input-dinero">
+                  <span aria-hidden="true">$</span>
+                  <input type="text" id="presupuesto-valor" name="presupuesto" placeholder="Ej: 1.500.000" inputmode="decimal" maxlength="18" autocomplete="off">
+                </div>
+                <p class="ayuda">Puedes escribirlo como <code>1500000</code> o <code>1.500.000</code>. Usa <code>0</code> para quitarlo.</p>
+              </div>
+
+              <p class="error" id="error-presupuesto" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn--secundario">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Guardar presupuesto
+              </button>
+            </form>
+          </section>
+        </div>
+
+        <!-- Columna derecha: resultados -->
+        <div class="columna-resultados">
+
+          <!-- Lista de gastos -->
+          <section class="card" aria-labelledby="titulo-lista">
+            <div class="card__cabecera card__cabecera--fila">
+              <div>
+                <h2 id="titulo-lista">Gastos del mes</h2>
+                <p id="lista-descripcion">Movimientos registrados este mes.</p>
+              </div>
+              <span class="contador" id="contador-gastos">0 gastos</span>
+            </div>
+
+            <ul class="lista-gastos" id="lista-gastos"></ul>
+
+            <div class="vacio" id="lista-vacia">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 12h-6l-2 3h-4l-2-3H2"/>
+                <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+              </svg>
+              <p class="vacio__titulo" id="lista-vacia-titulo">Aún no hay gastos este mes</p>
+              <p class="vacio__texto">Agrega tu primer gasto con el formulario y aquí verás el detalle.</p>
+            </div>
+          </section>
+
+          <!-- Gastos por categoría -->
+          <section class="card" aria-labelledby="titulo-categorias">
+            <div class="card__cabecera">
+              <h2 id="titulo-categorias">Gastos por categoría</h2>
+              <p>Así se distribuye tu dinero en el mes.</p>
+            </div>
+
+            <ul class="lista-categorias" id="lista-categorias"></ul>
+            <p class="vacio__texto" id="categorias-vacio">Cuando registres gastos verás aquí la distribución por categoría.</p>
+          </section>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="pie">
+      <p>Tus datos se guardan solo en este navegador. Próximamente: sincronización con Google Sheets.</p>
+    </footer>
+  </div>
+
+  <!-- Notificaciones -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lógica de la aplicación -->
+  <script src="../../backend/script/js.js"></script>
+</body>
+</html>
