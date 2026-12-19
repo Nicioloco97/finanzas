@@ -82,6 +82,10 @@ button, input, select {
   color: inherit;
 }
 
+button {
+  touch-action: manipulation;
+}
+
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
@@ -165,7 +169,7 @@ code {
   border-radius: 9px;
   background: transparent;
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: 16px;
   text-align: center;
   outline: none;
 }
@@ -457,12 +461,13 @@ form {
 .campo input,
 .campo select {
   width: 100%;
-  height: 44px;
+  height: 46px;
   padding: 10px 12px;
   border: 1px solid var(--borde-fuerte);
   border-radius: var(--radio-sm);
   background-color: var(--superficie);
-  font-size: 14.5px;
+  /* 16px evita el zoom automático de iOS al enfocar un campo */
+  font-size: 16px;
   color: var(--texto);
   transition: border-color var(--transicion), box-shadow var(--transicion);
 }
@@ -516,7 +521,7 @@ form {
 .input-dinero span {
   position: absolute;
   left: 13px;
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--texto-suave);
   pointer-events: none;
@@ -879,30 +884,132 @@ form {
   }
 }
 
+/* ---------- Teléfonos ---------- */
 @media (max-width: 760px) {
   .app {
-    padding: 22px 16px 40px;
+    padding: 18px 14px 40px;
   }
 
-  .resumen {
-    grid-template-columns: 1fr;
+  .encabezado {
     gap: 12px;
+    margin-bottom: 20px;
   }
 
-  .columna-formularios {
-    display: flex;
+  .encabezado h1 {
+    font-size: 21px;
+  }
+
+  .encabezado__marca p {
+    font-size: 13px;
+  }
+
+  .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .logo svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Resumen compacto: dos columnas y "Disponible" a todo el ancho */
+  .resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
   }
 
   .stat {
-    padding: 18px;
+    padding: 14px 16px;
+    gap: 4px;
+  }
+
+  .stat--disponible {
+    grid-column: 1 / -1;
+  }
+
+  .stat__etiqueta {
+    font-size: 11px;
+  }
+
+  .stat__icono {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .stat__icono svg {
+    width: 16px;
+    height: 16px;
   }
 
   .stat__valor {
-    font-size: 25px;
+    font-size: 20px;
+  }
+
+  .stat__valor--vacio {
+    font-size: 20px;
+  }
+
+  .stat__pista {
+    font-size: 12px;
+  }
+
+  .progreso {
+    padding: 16px;
+  }
+
+  .progreso__titulo {
+    font-size: 13.5px;
+  }
+
+  .progreso__mensaje {
+    font-size: 12.5px;
+  }
+
+  /* Las tarjetas se ordenan pensando en el uso con el pulgar:
+     primero registrar, luego ver la lista, después el presupuesto. */
+  .columnas {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .columnas .card {
+    min-width: 0;
+  }
+
+  .columna-formularios,
+  .columna-resultados {
+    display: contents;
+  }
+
+  .panel-gasto {
+    order: 1;
+  }
+
+  .panel-lista {
+    order: 2;
+  }
+
+  .panel-presupuesto {
+    order: 3;
+  }
+
+  .panel-categorias {
+    order: 4;
   }
 
   .card {
-    padding: 20px 18px;
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .card__cabecera {
+    margin-bottom: 16px;
   }
 
   .selector-mes {
@@ -915,26 +1022,167 @@ form {
     min-width: 0;
   }
 
-  .encabezado h1 {
-    font-size: 22px;
+  .btn-icono {
+    width: 40px;
+    height: 40px;
   }
-}
 
-@media (max-width: 420px) {
-  .campo-fila {
-    grid-template-columns: 1fr;
+  .campo input,
+  .campo select {
+    height: 48px;
+  }
+
+  .campo label {
+    font-size: 14px;
+  }
+
+  .btn {
+    min-height: 48px;
+    font-size: 15.5px;
+  }
+
+  .ayuda {
+    font-size: 12.5px;
+  }
+
+  .error {
+    font-size: 13.5px;
   }
 
   .gasto {
-    gap: 8px;
+    gap: 10px;
+    padding: 12px 4px 12px 6px;
+  }
+
+  .gasto__nombre {
+    font-size: 15px;
   }
 
   .gasto__valor {
-    font-size: 13.5px;
+    font-size: 15px;
+  }
+
+  .gasto__eliminar {
+    width: 42px;
+    height: 42px;
+  }
+
+  .gasto__eliminar svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .badge {
+    font-size: 12px;
+  }
+
+  .toast {
+    bottom: 20px;
+  }
+}
+
+/* En móviles el nombre recibe más espacio: el valor pasa a una
+   segunda línea y la papelera queda a la derecha. */
+@media (max-width: 480px) {
+  .gasto {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "punto info eliminar"
+      "punto valor eliminar";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+  }
+
+  .gasto__punto {
+    grid-area: punto;
+    align-self: start;
+    margin-top: 7px;
+  }
+
+  .gasto__info {
+    grid-area: info;
+  }
+
+  .gasto__nombre {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+  }
+
+  .gasto__valor {
+    grid-area: valor;
+    justify-self: end;
+  }
+
+  .gasto__eliminar {
+    grid-area: eliminar;
+    align-self: center;
+  }
+}
+
+/* ---------- Teléfonos pequeños (iPhone SE, Android de 360 px) ---------- */
+@media (max-width: 380px) {
+  .campo-fila {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .app {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .resumen {
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 12px 14px;
+  }
+
+  .stat__valor,
+  .stat__valor--vacio {
+    font-size: 18px;
+  }
+
+  .stat__pista {
+    font-size: 11.5px;
+  }
+
+  .card {
+    padding: 16px 14px;
+  }
+
+  .gasto {
+    column-gap: 8px;
+  }
+
+  .gasto__valor {
+    font-size: 14px;
+  }
+
+  .categoria__cabecera {
+    flex-wrap: wrap;
+  }
+
+  .categoria__valores {
+    margin-left: auto;
   }
 
   .card__cabecera--fila {
     flex-direction: column;
+  }
+}
+
+/* En pantallas táctiles el hover puede quedarse "pegado"; lo anulamos. */
+@media (hover: none) {
+  .gasto:hover {
+    background: transparent;
   }
 }
 
