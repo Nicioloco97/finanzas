@@ -5,12 +5,122 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Control básico de finanzas personales: registra tus gastos y controla tu presupuesto mensual.">
   <meta name="theme-color" content="#4f46e5">
+  <!-- URL del Apps Script publicado como aplicación web (/exec).
+       Si queda vacía, las cuentas funcionan en modo local (solo este navegador). -->
+  <meta name="finanzas-api-url" content="https://script.google.com/macros/s/AKfycbzT2pONIFlhZV_azCOQix5bByxTw8aiAv00abVcvvLYbwGerwzAob_r1srAwrlg83ML/exec">
   <title>Mis Finanzas · Control de gastos</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Ctext x='50' y='72' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E%24%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
+  <!-- ===================== Vista de acceso (login y registro) ===================== -->
+  <main class="auth" id="vista-login">
+
+    <div class="auth__marca">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          <path d="M21 12a2 2 0 0 0-2-2h-4a2 2 0 0 0 0 4h4a2 2 0 0 0 2-2Z"/>
+        </svg>
+      </span>
+      <div>
+        <h1>Mis Finanzas</h1>
+        <p>Controla tus gastos y tu presupuesto mensual</p>
+      </div>
+    </div>
+
+    <!-- Iniciar sesión -->
+    <section class="card auth__card" id="panel-login" aria-labelledby="titulo-login">
+      <div class="auth__cabecera">
+        <h2 id="titulo-login">Iniciar sesión</h2>
+        <p>Entra para ver tus gastos y tu presupuesto.</p>
+      </div>
+
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="login-usuario">Usuario</label>
+          <input type="text" id="login-usuario" name="usuario" placeholder="Tu usuario" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        </div>
+
+        <div class="campo">
+          <label for="login-clave">Contraseña</label>
+          <div class="input-clave">
+            <input type="password" id="login-clave" name="clave" placeholder="Tu contraseña" maxlength="72" autocomplete="current-password" required>
+            <button type="button" class="btn-ver" data-ver="login-clave" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">
+              <svg class="icono-ver" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="icono-ocultar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m2 2 20 20"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="error" id="error-login" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn--primario" id="btn-login">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+          <span class="btn__texto">Ingresar</span>
+        </button>
+      </form>
+
+      <p class="auth__cambio">¿No tienes cuenta? <button type="button" class="enlace" id="ir-registro">Crear una cuenta</button></p>
+    </section>
+
+    <!-- Crear cuenta -->
+    <section class="card auth__card auth__card--ancha" id="panel-registro" aria-labelledby="titulo-registro" hidden>
+      <div class="auth__cabecera">
+        <h2 id="titulo-registro">Crear cuenta</h2>
+        <p>Completa tus datos. El nombre y los apellidos se guardan en mayúsculas; el usuario es único para ingresar.</p>
+      </div>
+
+      <form id="form-registro" novalidate>
+        <div class="campo">
+          <label for="registro-nombre">Nombre</label>
+          <input type="text" id="registro-nombre" name="nombre" placeholder="Ej: María" maxlength="40" autocomplete="given-name" autocapitalize="characters" required>
+        </div>
+
+        <div class="campo">
+          <label for="registro-apellidos">Apellidos</label>
+          <input type="text" id="registro-apellidos" name="apellidos" placeholder="Ej: Pérez Gómez" maxlength="50" autocomplete="family-name" autocapitalize="characters" required>
+        </div>
+
+        <div class="campo">
+          <label for="registro-telefono">Teléfono</label>
+          <input type="tel" id="registro-telefono" name="telefono" placeholder="Ej: 300 123 4567" maxlength="20" autocomplete="tel" inputmode="tel" required>
+        </div>
+
+        <div class="campo">
+          <label for="registro-usuario">Usuario</label>
+          <input type="text" id="registro-usuario" name="usuario" placeholder="Entre 3 y 20 caracteres" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+          <p class="ayuda">Letras, números, punto, guion o guion bajo. No puede repetirse (sin distinguir mayúsculas).</p>
+        </div>
+
+        <div class="campo">
+          <label for="registro-clave">Contraseña</label>
+          <div class="input-clave">
+            <input type="password" id="registro-clave" name="clave" placeholder="Mínimo 6 caracteres" maxlength="72" autocomplete="new-password" required>
+            <button type="button" class="btn-ver" data-ver="registro-clave" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">
+              <svg class="icono-ver" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="icono-ocultar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m2 2 20 20"/></svg>
+            </button>
+          </div>
+          <p class="ayuda">Mínimo 6 caracteres. Se guarda cifrada (AES-256).</p>
+        </div>
+
+        <p class="error" id="error-registro" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn--primario" id="btn-registro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+          <span class="btn__texto">Crear cuenta</span>
+        </button>
+      </form>
+
+      <p class="auth__cambio">¿Ya tienes cuenta? <button type="button" class="enlace" id="ir-login">Iniciar sesión</button></p>
+    </section>
+
+    <p class="auth__pie" id="auth-modo"></p>
+  </main>
+
+  <!-- ===================== Aplicación (requiere sesión) ===================== -->
+  <div class="app" id="vista-app" hidden>
 
     <!-- ===================== Encabezado ===================== -->
     <header class="encabezado">
@@ -25,6 +135,16 @@
           <h1>Mis Finanzas</h1>
           <p>Controla tus gastos y tu presupuesto mensual</p>
         </div>
+      </div>
+
+      <!-- Sesión activa -->
+      <div class="sesion" id="sesion" hidden>
+        <span class="sesion__avatar" id="sesion-avatar" aria-hidden="true"></span>
+        <span class="sesion__nombre" id="sesion-nombre"></span>
+        <button type="button" class="btn-salir" id="btn-salir" title="Cerrar sesión" aria-label="Cerrar sesión">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span>Salir</span>
+        </button>
       </div>
 
       <div class="selector-mes" role="group" aria-label="Seleccionar mes">
@@ -212,7 +332,7 @@
     </main>
 
     <footer class="pie">
-      <p>Tus datos se guardan solo en este navegador. Próximamente: sincronización con Google Sheets.</p>
+      <p id="pie-texto">Tus datos se guardan solo en este navegador. Próximamente: sincronización de gastos y presupuesto con Google Sheets.</p>
     </footer>
   </div>
 

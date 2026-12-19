@@ -7,7 +7,8 @@
    4. Formularios
    5. Lista de gastos y categorías
    6. Estados vacíos, toast y pie
-   7. Animaciones y responsive
+   7. Acceso: login, registro y sesión
+   8. Animaciones y responsive
    ============================================================ */
 
 /* ============================================================
@@ -115,6 +116,7 @@ code {
 }
 
 .encabezado__marca {
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -152,6 +154,7 @@ code {
 }
 
 .selector-mes {
+  order: 3;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -205,6 +208,80 @@ code {
 .btn-icono svg {
   width: 18px;
   height: 18px;
+}
+
+/* Chip de sesión en el encabezado */
+.sesion {
+  order: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 280px;
+  padding: 5px 6px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  box-shadow: var(--sombra-suave);
+}
+
+.sesion__avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.sesion__nombre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--texto-medio);
+}
+
+.btn-salir {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transicion), color var(--transicion);
+}
+
+.btn-salir svg {
+  width: 17px;
+  height: 17px;
+}
+
+.btn-salir:hover {
+  background: var(--peligro-suave);
+  color: var(--peligro);
+}
+
+.btn-salir:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25);
 }
 
 /* ============================================================
@@ -548,6 +625,62 @@ form {
   font-weight: 600;
 }
 
+/* Campo de contraseña con botón para mostrar u ocultar */
+.input-clave {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-clave input {
+  padding-right: 52px;
+}
+
+.btn-ver {
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto-suave);
+  cursor: pointer;
+  transition: background var(--transicion), color var(--transicion);
+}
+
+.btn-ver:hover {
+  background: var(--primario-suave);
+  color: var(--primario);
+}
+
+.btn-ver:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.3);
+}
+
+.btn-ver svg {
+  width: 19px;
+  height: 19px;
+}
+
+.btn-ver .icono-ocultar {
+  display: none;
+}
+
+.btn-ver[aria-pressed="true"] .icono-ver {
+  display: none;
+}
+
+.btn-ver[aria-pressed="true"] .icono-ocultar {
+  display: block;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -575,6 +708,12 @@ form {
 .btn:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35);
+}
+
+.btn:disabled {
+  opacity: 0.72;
+  cursor: progress;
+  transform: none;
 }
 
 .btn--primario {
@@ -850,7 +989,141 @@ form {
 }
 
 /* ============================================================
-   7. Animaciones y responsive
+   7. Acceso: login, registro y sesión
+   ============================================================ */
+.auth {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 32px 16px 40px;
+}
+
+.auth__marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.auth__marca .logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+}
+
+.auth__marca .logo svg {
+  width: 29px;
+  height: 29px;
+}
+
+.auth__marca h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.auth__marca p {
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.auth__card {
+  width: 100%;
+  max-width: 400px;
+  padding: 26px 24px;
+}
+
+.auth__card--ancha {
+  max-width: 440px;
+}
+
+.auth__cabecera {
+  margin-bottom: 18px;
+}
+
+.auth__cabecera h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.auth__cabecera p {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--texto-suave);
+}
+
+.auth__card form {
+  gap: 14px;
+}
+
+/* Nombre y apellidos se ven en mayúsculas mientras se escriben;
+   el valor se convierte a mayúsculas al registrarse. */
+.auth__card #registro-nombre,
+.auth__card #registro-apellidos {
+  text-transform: uppercase;
+}
+
+.auth__card #registro-nombre::placeholder,
+.auth__card #registro-apellidos::placeholder {
+  text-transform: none;
+}
+
+.auth__cambio {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--borde);
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--texto-suave);
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 4px;
+  margin: -6px 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--primario);
+  font-size: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  transition: color var(--transicion);
+}
+
+.enlace:hover {
+  color: var(--primario-oscuro);
+}
+
+.enlace:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.3);
+}
+
+.auth__pie {
+  max-width: 430px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--texto-tenue);
+}
+
+/* ============================================================
+   8. Animaciones y responsive
    ============================================================ */
 @keyframes aparecer {
   from {
@@ -881,6 +1154,20 @@ form {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: start;
+  }
+}
+
+/* En tablet y móvil el selector de mes ocupa su propia fila. */
+@media (max-width: 860px) {
+  .encabezado .selector-mes {
+    width: 100%;
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+
+  .encabezado .selector-mes input[type="month"] {
+    flex: 1;
+    min-width: 0;
   }
 }
 
@@ -1022,6 +1309,28 @@ form {
     min-width: 0;
   }
 
+  /* El chip de sesión se compacta para dejar sitio a la marca */
+  .sesion {
+    max-width: 200px;
+  }
+
+  .auth {
+    padding: 24px 14px 32px;
+    gap: 18px;
+  }
+
+  .auth__marca h1 {
+    font-size: 24px;
+  }
+
+  .auth__card {
+    padding: 22px 18px;
+  }
+
+  .auth__card form {
+    gap: 14px;
+  }
+
   .btn-icono {
     width: 40px;
     height: 40px;
@@ -1081,9 +1390,73 @@ form {
   }
 }
 
+@media (max-width: 560px) {
+  /* En el teléfono la marca y la sesión comparten una sola línea compacta */
+  .encabezado__marca p {
+    display: none;
+  }
+
+  .sesion {
+    max-width: none;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .sesion__nombre {
+    display: none;
+  }
+
+  .btn-salir {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .btn-salir span {
+    display: none;
+  }
+}
+
 /* En móviles el nombre recibe más espacio: el valor pasa a una
    segunda línea y la papelera queda a la derecha. */
 @media (max-width: 480px) {
+  .auth {
+    padding: 20px 14px 28px;
+    gap: 16px;
+  }
+
+  .auth__marca .logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .auth__marca .logo svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .auth__marca h1 {
+    font-size: 23px;
+  }
+
+  .auth__marca p {
+    font-size: 13px;
+  }
+
+  .auth__card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .auth__cabecera h2 {
+    font-size: 19px;
+  }
+
+  .auth__pie {
+    font-size: 12px;
+  }
+
   .gasto {
     display: grid;
     grid-template-columns: 10px minmax(0, 1fr) auto;
@@ -1133,6 +1506,11 @@ form {
 
 @media (max-width: 360px) {
   .app {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .auth {
     padding-left: 12px;
     padding-right: 12px;
   }
